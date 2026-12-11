@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Rescue | Rescue, Care, Love</title>
+
+    <style> 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8ef;
+            color: #29291f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #fff8ef;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4d642e;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #29291f;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6b843f;
+        }
+
+        .help-btn {
+            background-color: #4d642e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 450px;
+            background:
+                linear-gradient(90deg,
+                rgba(20, 40, 15, 0.85),
+                rgba(20, 40, 15, 0.15)),
+                url("hero-dog.jpg");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 50px 7%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffb29c;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background-color: #ffb29c;
+            color: #29291f;
+            padding: 15px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary-btn:hover {
+            background-color: #ffa18a;
+        }
+
+        /* Quick action cards */
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 35px 5%;
+        }
+
+        .action-card {
+            background-color: white;
+            padding: 25px 15px;
+            border-radius: 18px;
+            text-align: center;
+            flex: 1 1 150px;
+            max-width: 220px;
+            box-shadow: 0 4px 12px #ddd2c5;
+            text-decoration: none;
+            color: #29291f;
+            transition: 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .action-card h3 {
+            margin-bottom: 8px;
+            color: #4d642e;
+        }
+
+        .action-card p {
+            font-size: 14px;
+        }
+
+        /* About section */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 7%;
+            flex-wrap: wrap;
+        }
+
+        .about img {
+            width: 100%;
+            max-width: 400px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 30px;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            color: #4d642e;
+            margin: 15px 0;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            background-color: #4d642e;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        /* Rescued animals */
+        .pets {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #4d642e;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            margin-bottom: 35px;
+            color: #666;
+        }
+
+        .pet-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .pet-card {
+            background-color: white;
+            width: 230px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #ddd2c5;
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .pet-card h3 {
+            padding: 15px;
+            color: #4d642e;
+        }
+
+        .pet-card a {
+            display: block;
+            background-color: #ffe0d3;
+            color: #29291f;
+            padding: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Consult a vet */
+        .consult {
+            margin: 40px 7%;
+            padding: 45px;
+            background-color: #e8edc5;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .consult-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .consult h2 {
+            font-size: 32px;
+            color: #4d642e;
+            margin-bottom: 15px;
+        }
+
+        .consult p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .consult img {
+            width: 100%;
+            max-width: 350px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            text-align: center;
+            padding: 60px 7%;
+        }
+
+        .testimonial-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 650px;
+            margin: 25px auto;
+            box-shadow: 0 4px 12px #ddd2c5;
+        }
+
+        .testimonial-box p {
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3f5428;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer a {
+            color: #ffb29c;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        footer p {
+            margin-top: 20px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                width: 100%;
+                line-height: 2.5;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .about {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .consult {
+                text-align: center;
+                justify-content: center;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">
+            🐾 Animal Rescue
+            <span>Rescue • Care • Love</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#adopt">Adopt</a>
+            <a href="#donate">Donate</a>
+            <a href="#consult">Consult</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#actions" class="help-btn">Help Animals ♡</a>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                Because they can't speak...
+                <br>
+                <span>but we can help ♡</span>
+            </h1>
+
+            <p>
+                Rescue. Rehabilitate. Find a Forever Home.
+            </p>
+
+            <a href="#actions" class="primary-btn">
+                🐾 Be Their Hope →
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick action section -->
+    <section class="actions" id="actions">
+
+        <a href="#adopt" class="action-card">
+            <div class="icon">🏡</div>
+            <h3>Adopt a Pet</h3>
+            <p>Give a loving home</p>
+        </a>
+
+        <a href="#donate" class="action-card">
+            <div class="icon">🧡</div>
+            <h3>Donate</h3>
+            <p>Support our mission</p>
+        </a>
+
+        <a href="#volunteer" class="action-card">
+            <div class="icon">🤝</div>
+            <h3>Volunteer</h3>
+            <p>Make a difference</p>
+        </a>
+
+        <a href="#consult" class="action-card">
+            <div class="icon">🩺</div>
+            <h3>Consult</h3>
+            <p>Get expert advice</p>
+        </a>
+
+        <a href="#report" class="action-card">
+            <div class="icon">📢</div>
+            <h3>Report a Stray</h3>
+            <p>Help an animal in need</p>
+        </a>
+
+    </section>
+
+    <!-- About section -->
+    <section class="about" id="about">
+
+        <img src="c:\Users\Kashish\Downloads\all.jpg" alt="Rescued puppy">
+
+        <div class="about-content">
+            <h2>🐾 About Us</h2>
+            <h3>Small Steps, Big Change</h3>
+
+            <p>
+                We are an animal rescue organization dedicated to
+                saving lives, providing care, and finding loving
+                homes for stray and abandoned animals.
+            </p>
+
+            <a href="#contact" class="secondary-btn">
+                Learn More →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Adopt section -->
+    <section class="pets" id="adopt">
+
+        <h2 class="section-title">Our Rescued Friends 🐾</h2>
+        <p class="section-subtitle">
+            Waiting for a loving home...
+        </p>
+
+        <div class="pet-container">
+
+            <div class="pet-card">
+                <img src="c:\Users\Kashish\Downloads\images (1).jpg" alt="Dog named Bruno">
+                <a href="#contact">Meet Bruno →</a>
+            </div>
+
+            <div class="pet-card">
+                <img src="c:\Users\Kashish\Downloads\cat.jpg" alt="Cat named Luna">    
+                <a href="#contact">Meet Luna →</a>
+            </div>
+
+            <div class="pet-card">
+                <img src="c:\Users\Kashish\Downloads\dog (2).jpg" alt="Dog named Max">   
+                <a href="#contact">Meet Max →</a>
+            </div>
+
+            <div class="pet-card">
+                <img src="c:\Users\Kashish\Downloads\cat2.jpg" alt="Cat named Bella">
+                <a href="#contact">Meet Bella →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Consult a vet section -->
+    <section class="consult" id="consult">
+
+        <div class="consult-content">
+            <h2>🩺 Consult a Vet</h2>
+
+            <p>
+                Have questions about your pet's health?
+                Get expert advice from a veterinarian.
+            </p>
+
+            <a href="#contact" class="secondary-btn">
+                Book a Consultation →
+            </a>
+        </div>
+
+        <img src="c:\Users\Kashish\Downloads\images.jpg" alt="Dog receiving care">
+    </section>
+
+    <!-- Donate section -->
+    <section class="pets" id="donate">
+        <h2 class="section-title">Help Us Save More Lives</h2>
+
+        <p class="section-subtitle">
+            Your kindness can provide food, shelter and medical care.
+        </p>
+
+        <a href="#contact" class="primary-btn">
+            Donate Now ❤️
+        </a>
+    </section>
+
+    <!-- Volunteer section -->
+    <section class="pets" id="volunteer">
+        <h2 class="section-title">Become a Volunteer</h2>
+
+        <p class="section-subtitle">
+            Join our mission and help animals in need.
+        </p>
+
+        <a href="#contact" class="secondary-btn">
+            Join Us →
+        </a>
+    </section>
+
+    <!-- Report stray section -->
+    <section class="pets" id="report">
+        <h2 class="section-title">Report a Stray Animal</h2>
+
+        <p class="section-subtitle">
+            Found an injured or homeless animal?
+            Let us know so we can help.
+        </p>
+
+        <a href="#contact" class="primary-btn">
+            Report an Animal →
+        </a>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+
+        <h2 class="section-title">Happy Tails 🐾</h2>
+
+        <div class="testimonial-box">
+            <p>
+                "Thanks to this rescue, I found my best friend!
+                They gave a beautiful new life to my little puppy."
+            </p>
+
+            <br>
+            <strong>— A Happy Pet Parent</strong>
+        </div>
+
+    </section>
+
+    <!-- Contact section -->
+    <footer id="contact">
+
+        <h2>Animal Rescue 🐾</h2>
+
+        <p>
+            Adopt • Donate • Volunteer • Make a Difference
+        </p>
+
+        <br>
+
+        <a href="#home">Home</a>
+        <a href="#adopt">Adopt</a>
+        <a href="#consult">Consult</a>
+        <a href="#report">Report a Stray</a>
+
+        <p>
+            © 2026 Animal Rescue. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
